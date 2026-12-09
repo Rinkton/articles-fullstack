@@ -15,4 +15,14 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+        // По умолчанию vue ожидает api в URL, так что уберём это таким образом
+        rewrite: (path) => path.replace(/^\/api/, '')
+      }
+    }
+  }
 })
