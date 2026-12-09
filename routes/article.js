@@ -16,5 +16,7 @@ router.delete('/:id', articleController.remove);
 router.post('/:id/comment/', commentController.create);
 router.get('/:id/comment/:commentId/', commentController.getOne);
 router.get('/:id/comments/', commentController.list);
+router.patch('/:id/comment/:commentId/', commentController.update);
+router.delete('/:id/comment/:commentId/', commentController.remove);
 
 module.exports = router;

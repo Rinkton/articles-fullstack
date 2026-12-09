@@ -75,3 +75,61 @@ exports.list = async (req, res, next) => {
     next(err);
   }
 };
+
+exports.update = async (req, res, next) => {
+  try {
+    const article = await findArticle(req.params.id);
+    if (!article) {
+      return res.status(404).json({ error: 'Article not found' });
+    }
+
+    const comment = await Comment.findOne({
+      where: { 
+        id: req.params.commentId, 
+        articleId: req.params.id 
+      }
+    });
+
+    if (!comment) {
+      return res.status(404).json({ error: 'Comment not found' });
+    }
+
+    const { text } = req.body;
+    if (!text) {
+      return res.status(400).json({ 
+        error: 'Validation error', 
+        details: ['Необходим text в теле запроса'] 
+      });
+    }
+
+    await comment.update({ text });
+    res.json(comment);
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.remove = async (req, res, next) => {
+  try {
+    const article = await findArticle(req.params.id);
+    if (!article) {
+      return res.status(404).json({ error: 'Article not found' });
+    }
+
+    const comment = await Comment.findOne({
+      where: { 
+        id: req.params.commentId, 
+        articleId: req.params.id 
+      }
+    });
+
+    if (!comment) {
+      return res.status(404).json({ error: 'Comment not found' });
+    }
+
+    await comment.destroy();
+    res.status(204).send();
+  } catch (err) {
+    next(err);
+  }
+};
