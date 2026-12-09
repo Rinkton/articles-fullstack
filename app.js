@@ -9,8 +9,11 @@ app.use(express.json());
 
 const articlesRouter = require('./routes/articles');
 const articleRouter = require('./routes/article');
+const analyticRouter = require('./routes/analytic');
+
 app.use('/articles', articlesRouter);
 app.use('/article', articleRouter);
+app.use('/analytic', analyticRouter);
 
 sequelize.authenticate()
   .then(() => console.log('Подрубились'))
