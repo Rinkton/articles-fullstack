@@ -1,13 +1,20 @@
 'use strict';
 
 const express = require('express');
-const controller = require('../controllers/article');
+const articleController = require('../controllers/article');
+const commentController = require('../controllers/comments');
 
 const router = express.Router();
 
-router.post('/', controller.create);
-router.get('/:id', controller.getOne);
-router.patch('/:id', controller.update);
-router.delete('/:id', controller.remove);
+// Маршруты для статей
+router.post('/', articleController.create);
+router.get('/:id', articleController.getOne);
+router.patch('/:id', articleController.update);
+router.delete('/:id', articleController.remove);
+
+// Маршруты для комментариев
+router.post('/:id/comment/', commentController.create);
+router.get('/:id/comment/:commentId/', commentController.getOne);
+router.get('/:id/comments/', commentController.list);
 
 module.exports = router;
