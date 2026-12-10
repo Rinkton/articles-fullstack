@@ -105,6 +105,8 @@ export default {
         } else {
           await this.$store.dispatch('createArticle', this.form)
         }
+
+        this.$router.push({ name: 'articles' })
       } catch (err) {
         this.error = err.response?.data?.error || 'Ошибка сохранения'
       } finally {

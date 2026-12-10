@@ -4,7 +4,7 @@
     <v-divider />
 
     <v-card-text v-if="comments.length === 0">
-      Пока нет комментариев
+      Комментов пока нет
     </v-card-text>
 
     <v-list v-else>
