@@ -8,6 +8,7 @@ export default createStore({
     articles: [],
     currentArticle: null,
     comments: [],
+    analytics: [],
   },
 
   getters: {
@@ -33,6 +34,11 @@ export default createStore({
     },
     REMOVE_COMMENT_FROM_LIST(state, commentId) {
       state.comments = state.comments.filter(c => c.id !== commentId)
+    },
+
+    // Аналитикс
+    SET_ANALYTICS(state, data) {
+      state.analytics = data
     },
   },
 
@@ -86,6 +92,14 @@ export default createStore({
     async deleteComment({ commit }, { articleId, commentId }) {
       await api.delete(`/article/${articleId}/comment/${commentId}/`)
       commit('REMOVE_COMMENT_FROM_LIST', commentId)
+    },
+
+    //Аналитикс
+    async fetchAnalytics({ commit }, { dateFrom, dateTo }) {
+      const { data } = await api.get('/analytic/comments/', {
+        params: { dateFrom, dateTo }
+      })
+      commit('SET_ANALYTICS', data)
     },
   },
 })

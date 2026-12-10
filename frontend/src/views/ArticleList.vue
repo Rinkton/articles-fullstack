@@ -46,6 +46,9 @@
         </v-btn>
       </template>
     </v-data-table>
+    <v-btn color="secondary" :to="{ name: 'analytics' }">
+      Аналитикс
+    </v-btn>
   </v-container>
 </template>
 

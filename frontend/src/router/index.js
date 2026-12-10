@@ -25,6 +25,11 @@ const router = createRouter({
     name: 'article-view',
     component: () => import('@/views/ArticleView.vue'),
   },
+  {
+    path: '/analytics',
+    name: 'analytics',
+    component: () => import('@/views/AnalyticsView.vue'),
+  },
   ],
 })
 
